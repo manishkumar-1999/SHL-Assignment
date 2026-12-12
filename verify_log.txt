@@ -1,0 +1,29 @@
+[PASS] resample 48k->16k keeps duration  dataset/audios/train\audio_114.wav: src 45.060s @ 44100Hz -> 45.060s @ 16kHz
+[PASS] MP4-in-.wav decodes  dataset/audios/train\audio_1.wav: 60.1s
+[PASS] truncation to first max_audio_sec  len=80000
+[PASS] num_workers=2: same seed -> identical draws  
+[PASS] num_workers=2: no repeated (gain, snr) draws across workers  16 unique / 16
+[PASS] different draws in epoch 2  
+[PASS] different seed -> different draws  
+[PASS] gain within [-6, 6] dB, SNR within [15, 30] dB  gain [-5.85,5.93] snr [15.33,29.74]
+   sample draws (id, gain_dB, snr_dB): [('audio_85', 3.22, 28.11), ('audio_86', 3.81, 25.88), ('audio_114', 4.74, 28.87), ('audio_362', 4.22, 19.56)]
+[PASS] realised SNR == requested SNR  req 26.52 dB, got 26.53 dB
+[PASS] validation: augmentation off (deterministic, no draws)  
+[PASS] padding invariance: short sample batched == alone  3.129604 vs 3.129604
+[PASS]   a vector padding-invariant  max diff 1.49e-08
+[PASS]   t vector padding-invariant  max diff 1.30e-07
+[PASS]   c vector padding-invariant  max diff 6.56e-07
+[PASS] gate weights sum to 1 over sources, per dimension  gate_w shape (2, 3, 64)
+[PASS] predictions inside (1, 5)  [3.1444144248962402, 3.1296043395996094]
+[PASS] output bounded even for extreme logits  lo=1.0 hi=5.0
+[PASS] frozen encoders get no gradient  
+[PASS] every trainable param gets a gradient  []
+[PASS] encoders stay in eval mode under model.train()  
+[PASS] 4 param groups cover every trainable param exactly once  
+[PASS] no bias / LayerNorm / layer-weight scalar in decay groups  []
+   seq_decay: ['audio_proj.weight', 'audio_tf.self_attn.in_proj_weight', 'audio_tf.self_attn.out_proj.weight', 'audio_tf.linear1.weight', 'audio_tf.linear2.weight', 'audio_pool.weight', 'text_proj.weight', 'text_gru.weight_ih_l0', 'text_gru.weight_hh_l0', 'text_gru.weight_ih_l0_reverse', 'text_gru.weight_hh_l0_reverse', 'text_out.weight', 'cross_attn.in_proj_weight', 'cross_attn.out_proj.weight']
+   seq_no_decay: ['audio_proj.bias', 'audio_tf.self_attn.in_proj_bias', 'audio_tf.self_attn.out_proj.bias', 'audio_tf.linear1.bias', 'audio_tf.linear2.bias', 'audio_tf.norm1.weight', 'audio_tf.norm1.bias', 'audio_tf.norm2.weight', 'audio_tf.norm2.bias', 'audio_pool.bias', 'text_proj.bias', 'text_gru.bias_ih_l0', 'text_gru.bias_hh_l0', 'text_gru.bias_ih_l0_reverse', 'text_gru.bias_hh_l0_reverse', 'text_out.bias', 'cross_attn.in_proj_bias', 'cross_attn.out_proj.bias', 'cross_norm.weight', 'cross_norm.bias']
+   head_decay: ['gate.weight', 'head.0.weight', 'head.3.weight']
+   head_no_decay: ['audio_layer_w', 'text_layer_w', 'gate.bias', 'head.0.bias', 'head.3.bias']
+[PASS] warmup rises linearly to 1, then cosine decays to ~0  lr[0]=0.10 lr[9]=1.00 lr[10]=1.00 lr[55]=0.50 lr[99]=0.0003
+23/23 checks passed

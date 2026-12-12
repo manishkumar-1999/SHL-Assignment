@@ -1,0 +1,6 @@
+Loaded outputs/best.pt (epoch 3, train-time val: {'pearson': 0.3445529229043375, 'rmse': 0.775449277496074, 'l1': 0.5186548829078674, 'mse': 0.6013215819691832})
+Test | L1=0.5187 MSE=0.6013 total=0.8193 Pearson=0.3446 RMSE=0.7754  (n=12)
+wrote preds.csv
+Loaded outputs/best.pt (epoch 3, train-time val: {'pearson': 0.3445529229043375, 'rmse': 0.775449277496074, 'l1': 0.5186548829078674, 'mse': 0.6013215819691832})
+No labels in dataset/csvs/test.csv: wrote predictions only (n=32)
+wrote preds_test.csv
